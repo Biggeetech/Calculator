@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULATOR PROJECT 1</title>
+    <style>
+        body{
+          background: linear-gradient(135deg, #d6cfe5, #bfa9d2);
+        }
+      
+       .centered {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        position:absolute;       
+        background: #2b2b2b;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.4);
+        color: #ffffff;
+       }
+       
+        .Numbers{
+            color: black;
+            border: 2px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50% ;
+            box-shadow:  4px 4px 16px;
+        }
+
+         .sign{
+            background-color: rgb(1, 211, 1);
+            color: black;
+            border: 2px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50% ;
+            box-shadow:  4px 4px 16px;
+        }
+
+           .equals{
+            position:absolute;
+            left: 250px;
+             background-color: rgb(1, 211, 1);
+            color: black;
+            border: 2px;
+            width: 66px;
+            height: 155px;
+            box-shadow:  4px 4px 16px;
+            border-radius: 20px 20px 20px 20px ;
+        }
+
+         .screen{
+            position: relative;
+            bottom: -10px;
+            left: 3px;
+            /* border: 3px white; */
+            height: 70px;
+            width: 285px;
+            /* background-color: grey; */
+            border-radius: 12px 12px 12px 12px;
+        }
+
+        
+    </style>
+    
+</head>
+    <body>
+        <div class="container">
+    
+            <div class="centered">
+        
+                <div class="screen"></div>
+        
+                <p>
+            
+                    <button class="sign" onclick="
+                        calculate = '';
+                        display();
+                        localStorage.getItem('calculate', calculate);
+                    ">C</button>
+            
+                    <button class="sign" onclick="
+                        updatecalculation('/');                     
+                    ">÷</button>
+            
+                    <button class="sign" onclick="
+                        updatecalculation('*');
+                    ">×</button>
+            
+                    <button  class="sign" onclick="
+                        updatecalculation('');
+                    ">⇐</button>
+                </p>
+
+                <p>
+                    <button class="Numbers" onclick="
+                        updatecalculation('7');
+                    ">7</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('8');
+                    ">8</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('9');
+                    ">9</button>
+                    
+                    <button class="sign" onclick="
+                        updatecalculation('-');
+                    ">-</button>
+                </p>
+
+                <p>
+                    <button class="Numbers" onclick="
+                        updatecalculation('4');
+                    ">4</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('5');
+                    ">5</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('6');
+                    ">6</button>
+                    
+                    <button class="sign" onclick="
+                        updatecalculation('+');
+                    ">+</button>
+                </p>
+
+                <p>
+                    <button class="Numbers" onclick="
+                        updatecalculation('1');
+                    ">1</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('2');    
+                    ">2</button>
+
+                    <button class="Numbers" onclick="
+                        updatecalculation('3');
+                    ">3</button>
+            
+                    <button class="equals" onclick="
+                        calculate = eval(calculate);
+                        display();
+                        localStorage.getItem('calculate', calculate)
+                    ">=</button>
+                </p>
+
+                <p>
+                    <button class="Numbers" onclick="
+                        updatecalculation('/100'); 
+                    ">%</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('0');
+                        
+                    ">0</button>
+                    
+                    <button class="Numbers" onclick="
+                        updatecalculation('.');
+                    ">.</button>
+                </p>
+            </div>
+        </div>
+
+        <script>
+            let calculate = localStorage.getItem('calculate') || '';
+
+            function updatecalculation(value){
+                calculate+=value;
+
+                display();
+                localStorage.getItem('calculate',calculate);
+            }
+
+
+            function display(){
+                document.querySelector('.screen')
+                .innerHTML = calculate;
+            }
+        </script>
+    </body>
+</html>
